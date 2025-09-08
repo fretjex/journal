@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal</title>
+    <style>
+        :root {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2d2d2d;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent: #bb86fc;
+            --accent-hover: #c8a4fd;
+            --danger: #cf6679;
+            --success: #03dac6;
+            --warning: #ffb74d;
+            --info: #64b5f6;
+            --border: #333333;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        h1 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .search-container {
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .menu-button {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px 10px;
+        }
+        
+        .menu-content {
+            display: none;
+            position: absolute;
+            right: 20px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 10px;
+            z-index: 100;
+            width: 250px;
+        }
+        
+        .menu-content.show {
+            display: block;
+        }
+        
+        .menu-section {
+            margin-bottom: 15px;
+        }
+        
+        .menu-section h3 {
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+        
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .tag {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tag-remove {
+            margin-left: 5px;
+            color: var(--danger);
+            cursor: pointer;
+        }
+        
+        #newTagInput {
+            width: 100%;
+            padding: 8px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        #addTagButton {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .export-container {
+            margin-bottom: 15px;
+        }
+        
+        .export-container input {
+            width: 100%;
+            padding: 8px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        #exportButton {
+            background-color: var(--info);
+            color: #000;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+        }
+        
+        .post-form {
+            background-color: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        #postTitle {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        #postContent {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        
+        .post-tags-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .tag-option {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+        
+        .tag-option.selected {
+            background-color: var(--accent);
+            color: #000;
+        }
+        
+        #postButton {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        #postButton:hover {
+            background-color: var(--accent-hover);
+        }
+        
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .post {
+            background-color: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        
+        .post-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--accent);
+            width: 100%;
+        }
+        
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .post-tag {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .post-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        
+        .post-button {
+            padding: 5px 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: opacity 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .post-button:hover {
+            opacity: 0.9;
+        }
+        
+        .copy-btn {
+            background-color: var(--info);
+            color: #000;
+        }
+        
+        .menu-btn {
+            background-color: var(--text-secondary);
+            color: #000;
+        }
+        
+        .post-menu {
+            display: none;
+            position: absolute;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 4px;
+            z-index: 10;
+            right: 15px;
+            bottom: 45px;
+            width: 120px;
+        }
+        
+        .post-menu.show {
+            display: block;
+        }
+        
+        .post-menu button {
+            display: block;
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 4px;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 12px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .post-menu button:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .post-menu button i {
+            margin-right: 5px;
+        }
+        
+        .edit-btn {
+            color: var(--warning);
+        }
+        
+        .delete-btn {
+            color: var(--danger);
+        }
+        
+        .publish-btn {
+            color: var(--success);
+        }
+        
+        .share-btn {
+            color: var(--info);
+        }
+        
+        .edit-form {
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .edit-title {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .edit-content {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        
+        .edit-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .save-btn {
+            background-color: var(--success);
+            color: #000;
+        }
+        
+        .cancel-btn {
+            background-color: var(--text-secondary);
+            color: #000;
+        }
+        
+        .share-options {
+            display: none;
+            position: absolute;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 4px;
+            z-index: 10;
+            right: 15px;
+            bottom: 45px;
+            width: 150px;
+        }
+        
+        .share-options.show {
+            display: block;
+        }
+        
+        .share-options button {
+            display: block;
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 4px;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .share-options button:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .highlight {
+            background-color: rgba(187, 134, 252, 0.3);
+            font-weight: bold;
+        }
+        
+        .no-posts {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 20px;
+        }
+        
+        .post-edited {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .menu-button {
+                align-self: flex-end;
+            }
+            
+            .menu-content {
+                right: 15px;
+                width: calc(100% - 30px);
+            }
+            
+            .post-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Journal</h1>
+        <button class="menu-button">☰</button>
+        <div class="menu-content">
+            <div class="menu-section">
+                <h3>Export Posts</h3>
+                <div class="export-container">
+                    <input type="date" id="exportStartDate">
+                    <input type="date" id="exportEndDate">
+                    <button id="exportButton">Export to TXT</button>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3>Manage Tags</h3>
+                <div class="tag-list" id="tagList">
+                    <!-- Tags will be added here dynamically -->
+                </div>
+                <input type="text" id="newTagInput" placeholder="New tag name">
+                <button id="addTagButton">Add Tag</button>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search posts...">
+        </div>
+    </header>
+    
+    <div class="post-form">
+        <input type="text" id="postTitle" placeholder="Title (optional)">
+        <textarea id="postContent" placeholder="Write your journal entry here..." autofocus></textarea>
+        <div class="post-tags-input" id="postTagsInput">
+            <!-- Tag options will be added here dynamically -->
+        </div>
+        <button id="postButton">Post (Ctrl+Enter)</button>
+    </div>
+    
+    <div class="posts-container" id="postsContainer">
+        <!-- Posts will be added here dynamically -->
+    </div>
+
+    <!-- Data storage section - easily recognizable and copyable -->
+    <script id="journalData" type="application/json">
+        {"posts":[],"tags":["thought","music","lyrics","design","health","psy","tech","LM"]}
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const postTitle = document.getElementById('postTitle');
+            const postContent = document.getElementById('postContent');
+            const postButton = document.getElementById('postButton');
+            const postsContainer = document.getElementById('postsContainer');
+            const searchInput = document.getElementById('searchInput');
+            const exportStartDate = document.getElementById('exportStartDate');
+            const exportEndDate = document.getElementById('exportEndDate');
+            const exportButton = document.getElementById('exportButton');
+            const journalData = document.getElementById('journalData');
+            const menuButton = document.querySelector('.menu-button');
+            const menuContent = document.querySelector('.menu-content');
+            const tagList = document.getElementById('tagList');
+            const newTagInput = document.getElementById('newTagInput');
+            const addTagButton = document.getElementById('addTagButton');
+            const postTagsInput = document.getElementById('postTagsInput');
+            
+            // Set default export dates (today and 30 days ago)
+            const today = new Date();
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(today.getDate() - 30);
+            
+            exportEndDate.valueAsDate = today;
+            exportStartDate.valueAsDate = thirtyDaysAgo;
+            
+            // Load posts and tags from localStorage
+            loadPosts();
+            renderTagOptions();
+            renderTagList();
+            
+            // Event listeners
+            postButton.addEventListener('click', createPost);
+            searchInput.addEventListener('input', searchPosts);
+            exportButton.addEventListener('click', exportToTxt);
+            menuButton.addEventListener('click', toggleMenu);
+            addTagButton.addEventListener('click', addNewTag);
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!menuContent.contains(e.target) && e.target !== menuButton) {
+                    menuContent.classList.remove('show');
+                }
+            });
+            
+            // Keyboard shortcuts
+            postContent.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    createPost();
+                }
+            });
+            
+            // Toggle menu
+            function toggleMenu() {
+                menuContent.classList.toggle('show');
+            }
+            
+            // Create a new post
+            function createPost() {
+                const title = postTitle.value.trim();
+                const content = postContent.value.trim();
+                if (content === '') return;
+                
+                // Get selected tags
+                const selectedTags = [];
+                document.querySelectorAll('.tag-option.selected').forEach(tagOption => {
+                    selectedTags.push(tagOption.dataset.tag);
+                });
+                
+                const post = {
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    tags: selectedTags,
+                    date: new Date().toISOString(),
+                    edited: null
+                };
+                
+                // Add to posts array and save
+                let posts = getPosts();
+                posts.unshift(post); // Add to beginning of array (newest first)
+                savePosts(posts);
+                
+                // Clear input and render posts
+                postTitle.value = '';
+                postContent.value = '';
+                
+                // Clear selected tags
+                document.querySelectorAll('.tag-option.selected').forEach(tagOption => {
+                    tagOption.classList.remove('selected');
+                });
+                
+                renderPosts(posts);
+                
+                // Keep focus on the textarea
+                postContent.focus();
+            }
+            
+            // Get all posts from localStorage
+            function getPosts() {
+                const postsJSON = localStorage.getItem('journalPosts');
+                return postsJSON ? JSON.parse(postsJSON) : [];
+            }
+            
+            // Get all tags from localStorage
+            function getTags() {
+                const tagsJSON = localStorage.getItem('journalTags');
+                if (tagsJSON) {
+                    return JSON.parse(tagsJSON);
+                } else {
+                    // Default tags
+                    const defaultTags = ["thought", "music", "lyrics", "design", "health", "psy", "tech", "LM"];
+                    localStorage.setItem('journalTags', JSON.stringify(defaultTags));
+                    return defaultTags;
+                }
+            }
+            
+            // Save posts to localStorage and update the journalData element
+            function savePosts(posts) {
+                localStorage.setItem('journalPosts', JSON.stringify(posts));
+                journalData.textContent = JSON.stringify({
+                    "posts": posts,
+                    "tags": getTags()
+                }, null, 2);
+            }
+            
+            // Save tags to localStorage
+            function saveTags(tags) {
+                localStorage.setItem('journalTags', JSON.stringify(tags));
+                journalData.textContent = JSON.stringify({
+                    "posts": getPosts(),
+                    "tags": tags
+                }, null, 2);
+            }
+            
+            // Load and render posts
+            function loadPosts() {
+                const posts = getPosts();
+                renderPosts(posts);
+                
+                // Initialize the journalData element
+                journalData.textContent = JSON.stringify({
+                    "posts": posts,
+                    "tags": getTags()
+                }, null, 2);
+            }
+            
+            // Render posts to the page (newest first)
+            function renderPosts(posts) {
+                postsContainer.innerHTML = '';
+                
+                if (posts.length === 0) {
+                    postsContainer.innerHTML = '<p class="no-posts">No journal entries yet. Start writing!</p>';
+                    return;
+                }
+                
+                posts.forEach(post => {
+                    const postDate = new Date(post.date);
+                    const formattedDate = postDate.toLocaleString();
+                    
+                    let editedInfo = '';
+                    if (post.edited) {
+                        const editedDate = new Date(post.edited);
+                        editedInfo = `<div class="post-edited">Edited: ${editedDate.toLocaleString()}</div>`;
+                    }
+                    
+                    let titleHtml = '';
+                    if (post.title) {
+                        titleHtml = `<div class="post-title">${post.title}</div>`;
+                    }
+                    
+                    let tagsHtml = '';
+                    if (post.tags && post.tags.length > 0) {
+                        tagsHtml = '<div class="post-tags">';
+                        post.tags.forEach(tag => {
+                            tagsHtml += `<span class="post-tag">#${tag}</span>`;
+                        });
+                        tagsHtml += '</div>';
+                    }
+                    
+                    const postElement = document.createElement('div');
+                    postElement.classList.add('post');
+                    postElement.dataset.id = post.id;
+                    
+                    postElement.innerHTML = `
+                        <div class="post-header">
+                            ${titleHtml}
+                            <div class="post-date">${formattedDate}</div>
+                        </div>
+                        ${tagsHtml}
+                        ${editedInfo}
+                        <div class="post-content">${post.content}</div>
+                        <div class="post-footer">
+                            <button class="post-button copy-btn" title="Copy post">📄</button>
+                            <button class="post-button menu-btn" title="More options">⋮</button>
+                        </div>
+                        <div class="post-menu">
+                            <button class="edit-btn"><i>✏️</i> Edit</button>
+                            <button class="delete-btn"><i>🗑️</i> Delete</button>
+                            <button class="publish-btn"><i>🌐</i> Publish</button>
+                            <button class="share-btn"><i>📤</i> Share</button>
+                        </div>
+                        <div class="share-options">
+                            <button class="email-share">Send via Email</button>
+                        </div>
+                        <div class="edit-form">
+                            <input type="text" class="edit-title" value="${post.title || ''}" placeholder="Title (optional)">
+                            <textarea class="edit-content">${post.content}</textarea>
+                            <div class="edit-tags"></div>
+                            <button class="post-button save-btn">Save</button>
+                            <button class="post-button cancel-btn">Cancel</button>
+                        </div>
+                    `;
+                    
+                    postsContainer.appendChild(postElement);
+                    
+                    // Render tags for edit form
+                    const editTagsContainer = postElement.querySelector('.edit-tags');
+                    renderTagOptionsForEdit(editTagsContainer, post.tags || []);
+                });
+                
+                // Add event listeners to the new post elements
+                attachEventListeners();
+            }
+            
+            // Render tag options for post creation
+            function renderTagOptions() {
+                const tags = getTags();
+                postTagsInput.innerHTML = '';
+                
+                tags.forEach(tag => {
+                    const tagOption = document.createElement('div');
+                    tagOption.classList.add('tag-option');
+                    tagOption.textContent = `#${tag}`;
+                    tagOption.dataset.tag = tag;
+                    
+                    tagOption.addEventListener('click', function() {
+                        this.classList.toggle('selected');
+                    });
+                    
+                    postTagsInput.appendChild(tagOption);
+                });
+            }
+            
+            // Render tag options for editing a post
+            function renderTagOptionsForEdit(container, selectedTags) {
+                const tags = getTags();
+                container.innerHTML = '';
+                
+                tags.forEach(tag => {
+                    const tagOption = document.createElement('div');
+                    tagOption.classList.add('tag-option');
+                    tagOption.textContent = `#${tag}`;
+                    tagOption.dataset.tag = tag;
+                    
+                    if (selectedTags.includes(tag)) {
+                        tagOption.classList.add('selected');
+                    }
+                    
+                    tagOption.addEventListener('click', function() {
+                        this.classList.toggle('selected');
+                    });
+                    
+                    container.appendChild(tagOption);
+                });
+            }
+            
+            // Render tag list for management
+            function renderTagList() {
+                const tags = getTags();
+                tagList.innerHTML = '';
+                
+                tags.forEach(tag => {
+                    const tagElement = document.createElement('div');
+                    tagElement.classList.add('tag');
+                    tagElement.innerHTML = `
+                        #${tag}
+                        <span class="tag-remove" data-tag="${tag}">×</span>
+                    `;
+                    tagList.appendChild(tagElement);
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.tag-remove').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const tagToRemove = this.dataset.tag;
+                        removeTag(tagToRemove);
+                    });
+                });
+            }
+            
+            // Add a new tag
+            function addNewTag() {
+                const newTag = newTagInput.value.trim();
+                if (newTag === '') return;
+                
+                const tags = getTags();
+                if (tags.includes(newTag)) {
+                    alert('This tag already exists!');
+                    return;
+                }
+                
+                tags.push(newTag);
+                saveTags(tags);
+                renderTagOptions();
+                renderTagList();
+                
+                newTagInput.value = '';
+            }
+            
+            // Remove a tag
+            function removeTag(tagToRemove) {
+                if (!confirm(`Are you sure you want to remove the tag #${tagToRemove}?`)) return;
+                
+                const tags = getTags();
+                const updatedTags = tags.filter(tag => tag !== tagToRemove);
+                saveTags(updatedTags);
+                renderTagOptions();
+                renderTagList();
+            }
+            
+            // Attach event listeners to post buttons
+            function attachEventListeners() {
+                // Copy buttons
+                document.querySelectorAll('.copy-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        const postTitle = postElement.querySelector('.post-title')?.textContent || '';
+                        const postContent = postElement.querySelector('.post-content').textContent;
+                        const postDate = postElement.querySelector('.post-date').textContent;
+                        
+                        let textToCopy = '';
+                        if (postTitle) {
+                            textToCopy += `${postTitle}\n\n`;
+                        }
+                        textToCopy += `Journal Entry (${postDate}):\n\n${postContent}`;
+                        
+                        navigator.clipboard.writeText(textToCopy)
+                            .then(() => alert('Post copied to clipboard!'))
+                            .catch(err => console.error('Could not copy text: ', err));
+                    });
+                });
+                
+                // Menu buttons
+                document.querySelectorAll('.menu-btn').forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const postMenu = this.closest('.post').querySelector('.post-menu');
+                        const allMenus = document.querySelectorAll('.post-menu');
+                        
+                        allMenus.forEach(menu => {
+                            if (menu !== postMenu) {
+                                menu.classList.remove('show');
+                            }
+                        });
+                        
+                        postMenu.classList.toggle('show');
+                    });
+                });
+                
+                // Close menus when clicking elsewhere
+                document.addEventListener('click', function() {
+                    document.querySelectorAll('.post-menu').forEach(menu => {
+                        menu.classList.remove('show');
+                    });
+                });
+                
+                // Edit buttons
+                document.querySelectorAll('.edit-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        postElement.querySelector('.edit-form').style.display = 'block';
+                        postElement.querySelector('.post-menu').classList.remove('show');
+                    });
+                });
+                
+                // Delete buttons
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        const postId = parseInt(postElement.dataset.id);
+                        
+                        if (confirm('Are you sure you want to delete this post?')) {
+                            let posts = getPosts();
+                            posts = posts.filter(post => post.id !== postId);
+                            savePosts(posts);
+                            renderPosts(posts);
+                        }
+                    });
+                });
+                
+                // Save buttons (for editing)
+                document.querySelectorAll('.save-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        const postId = parseInt(postElement.dataset.id);
+                        const editTitle = postElement.querySelector('.edit-title').value.trim();
+                        const editContent = postElement.querySelector('.edit-content').value.trim();
+                        
+                        if (editContent === '') return;
+                        
+                        // Get selected tags from edit form
+                        const selectedTags = [];
+                        postElement.querySelectorAll('.edit-tags .tag-option.selected').forEach(tagOption => {
+                            selectedTags.push(tagOption.dataset.tag);
+                        });
+                        
+                        let posts = getPosts();
+                        const postIndex = posts.findIndex(post => post.id === postId);
+                        
+                        if (postIndex !== -1) {
+                            posts[postIndex].title = editTitle;
+                            posts[postIndex].content = editContent;
+                            posts[postIndex].tags = selectedTags;
+                            posts[postIndex].edited = new Date().toISOString();
+                            savePosts(posts);
+                            renderPosts(posts);
+                        }
+                    });
+                });
+                
+                // Cancel buttons (for editing)
+                document.querySelectorAll('.cancel-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        postElement.querySelector('.edit-form').style.display = 'none';
+                    });
+                });
+                
+                // Publish buttons
+                document.querySelectorAll('.publish-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        alert('Post published! (This would connect to your blog in a real application)');
+                    });
+                });
+                
+                // Share buttons
+                document.querySelectorAll('.share-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        const shareOptions = postElement.querySelector('.share-options');
+                        const postMenu = postElement.querySelector('.post-menu');
+                        
+                        postMenu.classList.remove('show');
+                        shareOptions.classList.toggle('show');
+                    });
+                });
+                
+                // Email share option
+                document.querySelectorAll('.email-share').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const postElement = this.closest('.post');
+                        const postTitle = postElement.querySelector('.post-title')?.textContent || '';
+                        const postContent = postElement.querySelector('.post-content').textContent;
+                        const postDate = postElement.querySelector('.post-date').textContent;
+                        
+                        const subject = encodeURIComponent((postTitle || 'Journal Entry') + ' - ' + postDate);
+                        const body = encodeURIComponent(postContent + '\n\n---\nSent from my Journal App');
+                        
+                        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+                    });
+                });
+            }
+            
+            // Search posts
+            function searchPosts() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const posts = getPosts();
+                
+                if (searchTerm === '') {
+                    renderPosts(posts);
+                    return;
+                }
+                
+                const filteredPosts = posts.filter(post => 
+                    post.content.toLowerCase().includes(searchTerm) || 
+                    (post.title && post.title.toLowerCase().includes(searchTerm)) ||
+                    (post.tags && post.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+                );
+                
+                renderPosts(filteredPosts);
+                
+                // Highlight search terms in the visible posts
+                if (filteredPosts.length > 0) {
+                    const postElements = document.querySelectorAll('.post-content, .post-title');
+                    postElements.forEach(element => {
+                        const originalText = element.textContent;
+                        const searchRegex = new RegExp(`(${searchTerm})`, 'gi');
+                        const highlightedText = originalText.replace(searchRegex, '<span class="highlight">$1</span>');
+                        element.innerHTML = highlightedText;
+                    });
+                }
+            }
+            
+            // Export posts to TXT file
+            function exportToTxt() {
+                const startDate = new Date(exportStartDate.value);
+                const endDate = new Date(exportEndDate.value);
+                endDate.setHours(23, 59, 59, 999); // Set to end of day
+                
+                if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                    alert('Please select valid start and end dates.');
+                    return;
+                }
+                
+                if (startDate > endDate) {
+                    alert('Start date must be before end date.');
+                    return;
+                }
+                
+                const posts = getPosts();
+                const filteredPosts = posts.filter(post => {
+                    const postDate = new Date(post.date);
+                    return postDate >= startDate && postDate <= endDate;
+                });
+                
+                if (filteredPosts.length === 0) {
+                    alert('No posts found in the selected date range.');
+                    return;
+                }
+                
+                let txtContent = `Journal Export - ${startDate.toLocaleDateString()} to ${endDate.toLocaleDateString()}\n\n`;
+                txtContent += `Exported on: ${new Date().toLocaleString()}\n`;
+                txtContent += "=".repeat(50) + "\n\n";
+                
+                filteredPosts.forEach(post => {
+                    const postDate = new Date(post.date);
+                    txtContent += `Date: ${postDate.toLocaleString()}\n`;
+                    
+                    if (post.title) {
+                        txtContent += `Title: ${post.title}\n`;
+                    }
+                    
+                    if (post.tags && post.tags.length > 0) {
+                        txtContent += `Tags: ${post.tags.map(tag => `#${tag}`).join(', ')}\n`;
+                    }
+                    
+                    if (post.edited) {
+                        const editedDate = new Date(post.edited);
+                        txtContent += `Edited: ${editedDate.toLocaleString()}\n`;
+                    }
+                    
+                    txtContent += "-".repeat(30) + "\n";
+                    txtContent += post.content + "\n\n";
+                    txtContent += "=".repeat(50) + "\n\n";
+                });
+                
+                const blob = new Blob([txtContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `journal_export_${startDate.toISOString().split('T')[0]}_to_${endDate.toISOString().split('T')[0]}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+                
+                // Close menu after export
+                menuContent.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
